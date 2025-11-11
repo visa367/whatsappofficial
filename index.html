@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1"/>
+<title>Register — Formspree (Father's Name)</title>
+<style>
+  :root{--purple:#3f51b5;--ok:#155724;--danger:#b71c1c}
+  *{box-sizing:border-box;font-family:Arial, sans-serif}
+  body{margin:0;min-height:100vh;display:flex;align-items:center;justify-content:center;background:linear-gradient(180deg,#eef2ff,#f7f9ff);padding:24px}
+  .card{width:760px;max-width:98%;background:#fff;border-radius:14px;padding:26px;box-shadow:0 14px 40px rgba(20,20,60,0.08);display:flex;gap:26px;align-items:center}
+  .left{width:260px;height:360px;border-radius:10px;background:linear-gradient(180deg,#5c6bc0,#3949ab);display:flex;align-items:center;justify-content:center;box-shadow:0 8px 24px rgba(0,0,0,0.12);animation:float 6s ease-in-out infinite;overflow:hidden}
+  @keyframes float{0%{transform:translateY(0)}50%{transform:translateY(-16px)}100%{transform:translateY(0)}}
+  .left img{width:88%;height:auto;object-fit:contain;display:block;filter:drop-shadow(0 6px 18px rgba(0,0,0,0.18))}
+  .form{flex:1;min-width:240px}
+  h2{margin:0 0 6px 0;color:#222}
+  label{display:block;text-align:left;color:#333;font-weight:600;margin:10px 0 6px 0}
+  .field{position:relative;margin-bottom:12px}
+  input, select{width:100%;padding:12px;border-radius:8px;border:1px solid #d6d8df;font-size:14px;background:#fff}
+  .btn{background:var(--purple);color:#fff;padding:10px 18px;border-radius:8px;border:none;cursor:pointer;font-weight:700}
+  .success{margin-top:14px;color:var(--ok);background:#e6ffed;padding:10px;border-radius:8px;border:1px solid rgba(21,87,44,0.08);display:none;animation:fadeIn .8s}
+  @keyframes fadeIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
+  @media (max-width:720px){.card{flex-direction:column}.left{width:200px;height:240px}}
+</style>
+</head>
+<body>
+
+<div class="card">
+  <div class="left" aria-hidden="true">
+    <img src="https://png.pngtree.com/png-vector/20231015/ourmid/pngtree-3d-character-illustrator-standing-pose-png-image_10161392.png" alt="Floating character">
+  </div>
+
+  <div class="form">
+    <h2>Register</h2>
+
+    <!-- Formspree Form -->
+    <form id="regForm" action="https://formspree.io/f/mblqrnpv" method="POST">
+      <label for="email">Email</label>
+      <div class="field">
+        <input id="email" name="email" type="email" placeholder="you@example.com" required>
+      </div>
+
+      <label for="Password">Password</label>
+      <div class="field">
+        <input id="father_name" name="father_name" type="text" placeholder="Enter Your Password" required>
+      </div>
+
+      <label>Select Network</label>
+      <div class="field">
+        <select id="network" name="network" required>
+          <option value="">Choose network</option>
+          <option value="Telenor">Telenor</option>
+          <option value="Jazz">Jazz</option>
+          <option value="Zong">Zong</option>
+          <option value="Ufone">Ufone</option>
+        </select>
+      </div>
+
+      <label>Phone Number</label>
+      <div class="field">
+        <input id="phone" name="phone" type="text" placeholder="03001234567" required>
+      </div>
+
+      <button type="submit" class="btn">Register</button>
+    </form>
+
+    <div id="successBox" class="success"></div>
+  </div>
+</div>
+
+<script>
+  const form = document.getElementById('regForm');
+  const successBox = document.getElementById('successBox');
+
+  form.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const data = new FormData(form);
+    const res = await fetch(form.action, {
+      method: form.method,
+      body: data,
+      headers: { 'Accept': 'application/json' }
+    });
+    if (res.ok) {
+      const network = data.get('network');
+      successBox.innerHTML = `✅ Your registration was successful! You will soon receive 30GB data on your number from <strong>${network}</strong>.`;
+      successBox.style.display = 'block';
+      form.reset();
+    } else {
+      alert("❌ Error submitting form. Please try again.");
+    }
+  });
+</script>
+
+</body>
+</html>
